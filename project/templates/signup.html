@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#8360c3,#2ebf91);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Animated Background Circles */
+.bg span{
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:rgba(255,255,255,0.2);
+    border-radius:50%;
+    animation: float 10s infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-120vh); opacity:0;}
+}
+
+/* Card */
+.card{
+    position:relative;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    width:350px;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation: pop 0.8s ease;
+    z-index:1;
+}
+
+@keyframes pop{
+    from{transform:scale(0.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.card h2{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+.card input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:20px;
+    outline:none;
+}
+
+.card button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    background:#ff9800;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card button:hover{
+    background:#e68900;
+}
+
+.links{
+    margin-top:15px;
+    text-align:center;
+}
+
+.links a{
+    display:block;
+    margin-top:8px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.links a:hover{
+    text-decoration:underline;
+    color:#ffe082;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background animation -->
+<div class="bg">
+    <span style="left:10%; animation-duration:6s;"></span>
+    <span style="left:30%; animation-duration:8s;"></span>
+    <span style="left:50%; animation-duration:10s;"></span>
+    <span style="left:70%; animation-duration:7s;"></span>
+    <span style="left:90%; animation-duration:9s;"></span>
+</div>
+
+<div class="card">
+    <h2>Create Account</h2>
+
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="password" placeholder="Password" required>
+    <input type="password" placeholder="Confirm Password" required>
+
+    <button>Sign Up</button>
+
+    <div class="links">
+        <a href="login.html">🔑 Already have an account? Sign In</a>
+        <a href="signup.html">➕ Create New Account</a>
+    </div>
+</div>
+
+</body>
+</html>

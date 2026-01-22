@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Login Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<a herf="{% url 'forgot' %}">
+<style>
+{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#2193b0,#6dd5ed);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+ {% comment %} Bubble Background {% endcomment %}
+.bubbles span{
+    position:absolute;
+    bottom:-50px;
+    background: rgba(255,255,255,0.3);
+    border-radius:50%;
+    animation: bubble 10s infinite;
+}
+
+@keyframes bubble{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-120vh); opacity:0;}
+}
+
+{% comment %} /* Form Box */ {% endcomment %}
+.container{
+    position:relative;
+    width:350px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation: zoom 0.8s ease;
+}
+
+@keyframes zoom{
+    from{transform:scale(0.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:20px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    background:#0072ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0059c1;
+}
+
+.link{
+    text-align:center;
+    margin-top:10px;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.link:hover{
+    text-decoration:underline;
+}
+
+.form{
+    display:none;
+    animation: fade 0.5s ease;
+}
+
+.form.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Bubble Background -->
+<div class="bubbles">
+    <span style="width:40px;height:40px;left:10%;animation-duration:7s;"></span>
+    <span style="width:25px;height:25px;left:30%;animation-duration:5s;"></span>
+    <span style="width:60px;height:60px;left:50%;animation-duration:10s;"></span>
+    <span style="width:30px;height:30px;left:70%;animation-duration:6s;"></span>
+    <span style="width:50px;height:50px;left:85%;animation-duration:9s;"></span>
+</div>
+
+<div class="container">
+
+    <!-- Login Form -->
+    <div class="form active" id="login">
+        <h2>Login</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+        <div class="link" onclick="showForgot()">Forgot Password?</div>
+        <div class="link" onclick="showSignup()">Create New Account</div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="form" id="signup">
+        <h2>Create Account</h2>
+        <input type="text" placeholder="Username">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Sign Up</button>
+        <div class="link" onclick="showLogin()">Already have an account?</div>
+    </div>
+
+    <!-- Forgot Password -->
+    <div class="form" id="forgot">
+        <h2>Forgot Password</h2>
+        <input type="email" placeholder="Enter your email">
+        <button>Reset Password</button>
+        <div class="link" onclick="showLogin()">Back to Login</div>
+    </div>
+
+</div>
+
+<script>
+function showSignup(){
+    hideAll();
+    document.getElementById("signup").classList.add("active");
+}
+function showLogin(){
+    hideAll();
+    document.getElementById("login").classList.add("active");
+}
+function showForgot(){
+    hideAll();
+    document.getElementById("forgot").classList.add("active");
+}
+function hideAll(){
+    document.querySelectorAll(".form").forEach(f=>f.classList.remove("active"));
+}
+</script>
+
+</body>
+</html>
